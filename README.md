@@ -42,4 +42,24 @@ npm --prefix web ci
 npm run web
 ```
 
-Por ahora solo selecciona los PDF; el envio se conectara cuando exista la API.
+En desarrollo usa la API en http://localhost:8000.
+
+## Aplicacion completa (Terraform)
+
+Requiere Docker, Terraform y, para la GPU, soporte NVIDIA en Docker (`-var gpu=false` para usar CPU).
+Si ya tienes contenedores de Postgres u Ollama, este archivo crea otros con prefijo `rag-`.
+
+```bash
+cd infra
+terraform init
+terraform apply          # pide db_password (solo letras y numeros) y secret_key
+docker exec rag-ollama ollama pull bge-m3
+docker exec rag-ollama ollama pull qwen3.5:2b
+```
+
+Abre http://localhost:8080. No hay inicio de sesion: es solo para uso local.
+
+Evaluacion: `docker cp documents rag-django:/tmp/documents`,
+`docker cp evaluation rag-django:/app/evaluation`,
+`docker exec rag-django python -m rag.ingest /tmp/documents` y
+`docker exec rag-django python -m rag.evaluate`.

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { preguntar } from "../services/preguntas.js";
+import { preguntar } from "../services/api.js";
 
 export default function useChat() {
   const [mensajes, setMensajes] = useState([]);
@@ -13,8 +13,8 @@ export default function useChat() {
     setEnviando(true);
     try {
       agregar("asistente", await preguntar(pregunta));
-    } catch {
-      agregar("asistente", "No se pudo enviar la pregunta. Inténtalo otra vez.");
+    } catch (error) {
+      agregar("asistente", `No se pudo responder: ${error.message}`);
     } finally {
       setEnviando(false);
     }

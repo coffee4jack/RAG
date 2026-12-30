@@ -5,3 +5,7 @@ __pycache__/
 evaluation/results.json
 web/node_modules/
 web/dist/
+media/
+.terraform/
+*.tfstate*
+*.tfvars

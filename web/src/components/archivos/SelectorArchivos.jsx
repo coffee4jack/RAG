@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import Tarjeta from "../layout/Tarjeta.jsx";
+import { TIPOS } from "../../utils/archivos.js";
 
 export default function SelectorArchivos({ aviso, onSeleccionar }) {
   const input = useRef(null);
@@ -7,12 +8,12 @@ export default function SelectorArchivos({ aviso, onSeleccionar }) {
   return (
     <Tarjeta>
       <h1 className="text-3xl font-semibold tracking-tight">Sube tus documentos</h1>
-      <p className="mt-2 text-neutral-400">Elige archivos PDF o arrástralos a esta página.</p>
+      <p className="mt-2 text-neutral-400">Elige PDF o imágenes, o arrástralos a esta página.</p>
 
       <input
         ref={input}
         type="file"
-        accept=".pdf,application/pdf"
+        accept={TIPOS}
         multiple
         hidden
         onChange={(e) => {

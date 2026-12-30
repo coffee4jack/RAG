@@ -1,3 +1,4 @@
+import base64
 import requests
 
 from . import config
@@ -27,6 +28,24 @@ def chat(system, user):
             "stream": False,
             "think": False,
             "options": {"temperature": 0, "num_ctx": 4096},
+        },
+        3600,
+    )
+    return data["message"]["content"].strip()
+
+
+def describe(image):
+    data = _post(
+        "/api/chat",
+        {
+            "model": config.CHAT_MODEL,
+            "messages": [{
+                "role": "user",
+                "content": "Describe en espanol esta imagen para poder buscarla. No inventes datos.",
+                "images": [base64.b64encode(image).decode()],
+            }],
+            "stream": False,
+            "think": False,
         },
         3600,
     )
