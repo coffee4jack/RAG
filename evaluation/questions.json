@@ -1,0 +1,77 @@
+{
+  "language": "es",
+  "questions": [
+    {
+      "id": "q01",
+      "document": "astronomia.pdf",
+      "question": "Cuantos dias tarda la Tierra en orbitar el Sol?",
+      "answer": "Aproximadamente 365 dias."
+    },
+    {
+      "id": "q02",
+      "document": "astronomia.pdf",
+      "question": "Cuantos planetas tiene el sistema solar?",
+      "answer": "Ocho planetas."
+    },
+    {
+      "id": "q03",
+      "document": "geografia.pdf",
+      "question": "Cual es la capital de Peru?",
+      "answer": "Lima."
+    },
+    {
+      "id": "q04",
+      "document": "geografia.pdf",
+      "question": "Cuanto mide aproximadamente el monte Everest?",
+      "answer": "Aproximadamente 8849 metros sobre el nivel del mar."
+    },
+    {
+      "id": "q05",
+      "document": "botanica.pdf",
+      "question": "Que insumos usan las plantas en la fotosintesis?",
+      "answer": "Luz, agua y dioxido de carbono."
+    },
+    {
+      "id": "q06",
+      "document": "botanica.pdf",
+      "question": "Que pigmento ayuda a captar energia luminosa?",
+      "answer": "La clorofila."
+    },
+    {
+      "id": "q07",
+      "document": "historia.pdf",
+      "question": "Cuando ocurrio el primer alunizaje tripulado?",
+      "answer": "El 20 de julio de 1969."
+    },
+    {
+      "id": "q08",
+      "document": "historia.pdf",
+      "question": "Quien fue la primera persona en caminar sobre la Luna?",
+      "answer": "Neil Armstrong."
+    },
+    {
+      "id": "q09",
+      "document": "ciencia.pdf",
+      "question": "A que temperatura hierve el agua pura al nivel del mar?",
+      "answer": "A 100 grados Celsius."
+    },
+    {
+      "id": "q10",
+      "document": "ciencia.pdf",
+      "question": "Cual es el numero atomico del oxigeno?",
+      "answer": "8."
+    },
+    {
+      "id": "q11",
+      "document": "tecnologia.pdf",
+      "question": "Que significa el codigo HTTP 404?",
+      "answer": "Que el recurso solicitado no fue encontrado."
+    },
+    {
+      "id": "q12",
+      "document": "tecnologia.pdf",
+      "question": "Que hace el sistema DNS?",
+      "answer": "Traduce nombres de dominio en direcciones IP."
+    }
+  ]
+}
