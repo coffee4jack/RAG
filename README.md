@@ -35,10 +35,11 @@ Las variables disponibles estan en `.env.example` (los scripts no cargan `.env` 
 
 Requiere Node 20.19 o superior.
 
+Desde la raiz del repositorio:
+
 ```bash
-cd web
-npm install
-npm run dev
+npm --prefix web ci
+npm run web
 ```
 
 Por ahora solo selecciona los PDF; el envio se conectara cuando exista la API.
