@@ -8,7 +8,7 @@ export default function Pagina({ onSoltar, children }) {
   return (
     <div
       ref={contenedor}
-      className="h-dvh overflow-y-auto bg-linear-to-br from-indigo-950 via-slate-900 to-teal-950 font-['Instrument_Sans_Variable',system-ui,sans-serif] text-neutral-100 scheme-dark [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+       className="h-dvh overflow-y-auto bg-linear-to-br from-purple-900  to-blue-950 font-['Instrument_Sans_Variable',system-ui,sans-serif] text-neutral-100 scheme-dark [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => {
         e.preventDefault();
