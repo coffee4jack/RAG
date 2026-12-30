@@ -30,3 +30,15 @@ python -m rag.evaluate
 ```
 
 Las variables disponibles estan en `.env.example` (los scripts no cargan `.env` solos).
+
+## Interfaz web
+
+Requiere Node 20.19 o superior.
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Por ahora solo selecciona los PDF; el envio se conectara cuando exista la API.

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fondo: #0a0a0a;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --animate-leer: leer 1.8s ease-in-out infinite;
+
+  @keyframes leer {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(58px); }
+  }
+}
+
+:root { color-scheme: dark; }
+body { background: var(--color-fondo); }
+
+.sin-barra { scrollbar-width: none; }
+.sin-barra::-webkit-scrollbar { display: none; }
