@@ -11,7 +11,7 @@ provider "docker" {}
 
 variable "db_password" {
   type      = string
-  sensitive = true # usa solo letras y numeros
+  sensitive = true
 }
 
 variable "secret_key" {
@@ -26,7 +26,7 @@ variable "gpu" {
 
 locals {
   env = [
-    "DATABASE_URL=postgresql://rag:${var.db_password}@postgres:5432/rag",
+    "DATABASE_URL=postgresql://rag:${urlencode(var.db_password)}@postgres:5432/rag",
     "OLLAMA_URL=http://ollama:11434",
     "SECRET_KEY=${var.secret_key}",
   ]
@@ -36,9 +36,13 @@ locals {
   }
   app_files = concat(
     ["Dockerfile", "requirements.txt", "manage.py"],
-    tolist(fileset("${path.module}/..", "{rag,server}/**/*.py")),
+    tolist(fileset("${path.module}/..", "rag/**/*.py")),
+    tolist(fileset("${path.module}/..", "server/**/*.py")),
   )
-  web_files = [for f in fileset("${path.module}/../web", "{src/**,*.json,*.js,*.html,*.conf,Dockerfile}") : f if !startswith(f, "node_modules")]
+  web_files = concat(
+    ["Dockerfile", "nginx.conf", "index.html", "package.json", "package-lock.json", "vite.config.js"],
+    tolist(fileset("${path.module}/../web", "src/**")),
+  )
 }
 
 resource "docker_network" "rag" {

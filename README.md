@@ -52,7 +52,7 @@ Si ya tienes contenedores de Postgres u Ollama, este archivo crea otros con pref
 ```bash
 cd infra
 terraform init
-terraform apply          # pide db_password (solo letras y numeros) y secret_key
+terraform apply          # pide db_password y secret_key
 docker exec rag-ollama ollama pull bge-m3
 docker exec rag-ollama ollama pull qwen3.5:2b
 ```
